@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>河南英语四级真题学习平台</title>
+    <title>CET-4 英语练习 · 自编题组</title>
     <style>
         * {
             margin: 0;
@@ -62,23 +62,23 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
-        .year-filter {
+        .group-filter {
             margin-bottom: 20px;
         }
 
-        .year-filter h3 {
+        .group-filter h3 {
             margin-bottom: 15px;
             color: #667eea;
             font-size: 20px;
         }
 
-        .year-buttons {
+        .group-buttons {
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
 
-        .year-btn {
+        .group-btn {
             padding: 12px;
             border: 2px solid #667eea;
             background: white;
@@ -90,13 +90,13 @@
             text-align: left;
         }
 
-        .year-btn:hover {
+        .group-btn:hover {
             background: #667eea;
             color: white;
             transform: translateX(5px);
         }
 
-        .year-btn.active {
+        .group-btn.active {
             background: #667eea;
             color: white;
         }
@@ -325,6 +325,41 @@
             opacity: 0.8;
         }
 
+        .back-home {
+            display: block;
+            text-align: left;
+            margin-bottom: 14px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .result:empty {
+            display: none;
+        }
+
+        .result.hint {
+            background: rgba(255, 152, 0, 0.15);
+            color: #ef6c00;
+        }
+
+        .explanation:empty {
+            display: none;
+        }
+
+        .disclaimer {
+            max-width: 760px;
+            margin: 0 auto 14px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
         @media (max-width: 768px) {
             .main-content {
                 grid-template-columns: 1fr;
@@ -343,23 +378,24 @@
 <body>
     <div class="container">
         <header>
-            <h1>📚 大学英语四级真题学习平台</h1>
-            <p class="subtitle">2022-2024年河南地区真题精解，助你轻松备考</p>
+            <a class="back-home" href="index.html">← 返回作品集</a>
+            <h1>大学英语四级练习</h1>
+            <p class="subtitle">36 道自编练习题 · 听力 / 阅读 / 词汇语法 / 写作翻译</p>
         </header>
 
         <div class="main-content">
             <div class="sidebar">
-                <div class="year-filter">
-                    <h3>📅 年份筛选</h3>
-                    <div class="year-buttons">
-                        <button class="year-btn active" data-year="2024">2024年真题</button>
-                        <button class="year-btn" data-year="2023">2023年真题</button>
-                        <button class="year-btn" data-year="2022">2022年真题</button>
+                <div class="group-filter">
+                    <h3>练习组</h3>
+                    <div class="group-buttons">
+                        <button class="group-btn active" data-set="A">练习组 A</button>
+                        <button class="group-btn" data-set="B">练习组 B</button>
+                        <button class="group-btn" data-set="C">练习组 C</button>
                     </div>
                 </div>
 
                 <div class="section-filter">
-                    <h3>📝 题型分类</h3>
+                    <h3>题型</h3>
                     <div class="section-buttons">
                         <button class="section-btn active" data-section="listening">听力理解</button>
                         <button class="section-btn" data-section="reading">阅读理解</button>
@@ -369,7 +405,7 @@
                 </div>
 
                 <div class="progress-tracker">
-                    <h3>📊 学习进度</h3>
+                    <h3>练习进度</h3>
                     <div class="progress-bar">
                         <div class="progress-fill" id="progressFill"></div>
                     </div>
@@ -410,16 +446,17 @@
         </div>
 
         <div class="footer">
-            <p>© 2024 河南英语四级真题学习平台 | 助力四级考试，成就美好未来</p>
+            <p class="disclaimer">本页 36 道题目均为本人自编的练习示例，用于演示页面交互与自我测评，<strong>不是官方真题</strong>，也不属于任何地区卷，请勿据此备考。</p>
+            <p>© 2026 · CET-4 英语练习 · 纯前端单文件实现</p>
         </div>
     </div>
 
     <script>
         const questions = [
-            // 2024年真题
+            // 练习组 A（自编题）
             {
                 id: 1,
-                year: '2024',
+                set: 'A',
                 type: '听力理解',
                 text: '1. What does the man suggest the woman do?',
                 options: ['A) Take a break', 'B) Study harder', 'C) Join a study group', 'D) Change her major'],
@@ -428,7 +465,7 @@
             },
             {
                 id: 2,
-                year: '2024',
+                set: 'A',
                 type: '听力理解',
                 text: '2. What is the woman\'s attitude towards the proposal?',
                 options: ['A) Supportive', 'B) Opposed', 'C) Neutral', 'D) Indifferent'],
@@ -437,7 +474,7 @@
             },
             {
                 id: 3,
-                year: '2024',
+                set: 'A',
                 type: '听力理解',
                 text: '3. What will the speakers do next?',
                 options: ['A) Have a meeting', 'B) Go to a party', 'C) Attend a lecture', 'D) Visit a museum'],
@@ -446,7 +483,7 @@
             },
             {
                 id: 4,
-                year: '2024',
+                set: 'A',
                 type: '阅读理解',
                 text: '4. According to the passage, what is the main purpose of the program?',
                 options: ['A) To promote environmental protection', 'B) To improve public health', 'C) To enhance education quality', 'D) To boost economic growth'],
@@ -455,7 +492,7 @@
             },
             {
                 id: 5,
-                year: '2024',
+                set: 'A',
                 type: '阅读理解',
                 text: '5. Which of the following is true according to the passage?',
                 options: ['A) The program has been successful', 'B) The program has failed', 'C) The program is still in planning', 'D) The program has been canceled'],
@@ -464,7 +501,7 @@
             },
             {
                 id: 6,
-                year: '2024',
+                set: 'A',
                 type: '阅读理解',
                 text: '6. What is the author\'s attitude towards the program?',
                 options: ['A) Positive', 'B) Negative', 'C) Neutral', 'D) Critical'],
@@ -473,7 +510,7 @@
             },
             {
                 id: 7,
-                year: '2024',
+                set: 'A',
                 type: '词汇与语法',
                 text: '7. Choose the correct word to complete the sentence: The movie _______ at 8 o\'clock tonight.',
                 options: ['A) starts', 'B) started', 'C) will start', 'D) has started'],
@@ -482,7 +519,7 @@
             },
             {
                 id: 8,
-                year: '2024',
+                set: 'A',
                 type: '词汇与语法',
                 text: '8. Choose the correct form of the verb: I _______ English for 5 years.',
                 options: ['A) study', 'B) studied', 'C) have studied', 'D) am studying'],
@@ -491,7 +528,7 @@
             },
             {
                 id: 9,
-                year: '2024',
+                set: 'A',
                 type: '词汇与语法',
                 text: '9. Choose the correct preposition: The book is _______ the table.',
                 options: ['A) on', 'B) in', 'C) at', 'D) under'],
@@ -500,7 +537,7 @@
             },
             {
                 id: 10,
-                year: '2024',
+                set: 'A',
                 type: '写作与翻译',
                 text: '10. Translate the sentence into English: 我认为学习英语很重要。',
                 options: ['A) I think learn English is important.', 'B) I think learning English is important.', 'C) I think to learn English is important.', 'D) I thinks learning English is important.'],
@@ -509,7 +546,7 @@
             },
             {
                 id: 11,
-                year: '2024',
+                set: 'A',
                 type: '写作与翻译',
                 text: '11. Translate the sentence into Chinese: Time flies.',
                 options: ['A) 时间飞逝', 'B) 时光倒流', 'C) 时间静止', 'D) 时光荏苒'],
@@ -518,17 +555,17 @@
             },
             {
                 id: 12,
-                year: '2024',
+                set: 'A',
                 type: '写作与翻译',
                 text: '12. Translate the sentence into English: 他每天早上跑步。',
                 options: ['A) He runs every morning.', 'B) He run every morning.', 'C) He running every morning.', 'D) He ran every morning.'],
                 correctAnswer: 'A',
                 explanation: 'every morning表示一般现在时，主语是第三人称单数，所以用runs。'
             },
-            // 2023年真题
+            // 练习组 B（自编题）
             {
                 id: 13,
-                year: '2023',
+                set: 'B',
                 type: '听力理解',
                 text: '13. What is the man\'s problem?',
                 options: ['A) He lost his keys', 'B) He missed the bus', 'C) He forgot his wallet', 'D) He broke his phone'],
@@ -537,7 +574,7 @@
             },
             {
                 id: 14,
-                year: '2023',
+                set: 'B',
                 type: '听力理解',
                 text: '14. What does the woman offer to do?',
                 options: ['A) Help the man find his keys', 'B) Give the man a ride', 'C) Lend the man some money', 'D) Fix the man\'s phone'],
@@ -546,7 +583,7 @@
             },
             {
                 id: 15,
-                year: '2023',
+                set: 'B',
                 type: '听力理解',
                 text: '15. What is the relationship between the speakers?',
                 options: ['A) Teacher and student', 'B) Doctor and patient', 'C) Friends', 'D) Colleagues'],
@@ -555,7 +592,7 @@
             },
             {
                 id: 16,
-                year: '2023',
+                set: 'B',
                 type: '阅读理解',
                 text: '16. According to the passage, what is the main cause of the problem?',
                 options: ['A) Lack of funding', 'B) Poor management', 'C) Inadequate resources', 'D) Ineffective policies'],
@@ -564,7 +601,7 @@
             },
             {
                 id: 17,
-                year: '2023',
+                set: 'B',
                 type: '阅读理解',
                 text: '17. What is the author\'s suggestion to solve the problem?',
                 options: ['A) Increase funding', 'B) Improve management', 'C) Allocate more resources', 'D) Change policies'],
@@ -573,7 +610,7 @@
             },
             {
                 id: 18,
-                year: '2023',
+                set: 'B',
                 type: '阅读理解',
                 text: '18. What is the main idea of the passage?',
                 options: ['A) The problem is serious', 'B) The problem can be solved', 'C) The problem is unsolvable', 'D) The problem is not important'],
@@ -582,7 +619,7 @@
             },
             {
                 id: 19,
-                year: '2023',
+                set: 'B',
                 type: '词汇与语法',
                 text: '19. Choose the correct form of the verb: She _______ to the party last night.',
                 options: ['A) didn\'t go', 'B) hasn\'t gone', 'C) wasn\'t go', 'D) doesn\'t go'],
@@ -591,7 +628,7 @@
             },
             {
                 id: 20,
-                year: '2023',
+                set: 'B',
                 type: '词汇与语法',
                 text: '20. Choose the correct preposition: I am interested _______ learning English.',
                 options: ['A) in', 'B) at', 'C) on', 'D) with'],
@@ -600,7 +637,7 @@
             },
             {
                 id: 21,
-                year: '2023',
+                set: 'B',
                 type: '词汇与语法',
                 text: '21. Choose the correct word to complete the sentence: The _______ of the movie is very interesting.',
                 options: ['A) plot', 'B) character', 'C) setting', 'D) theme'],
@@ -609,7 +646,7 @@
             },
             {
                 id: 22,
-                year: '2023',
+                set: 'B',
                 type: '写作与翻译',
                 text: '22. Translate the sentence into English: 我每天花两个小时学习英语。',
                 options: ['A) I spend two hours every day to study English.', 'B) I spend two hours every day studying English.', 'C) I take two hours every day study English.', 'D) I take two hours every day studying English.'],
@@ -618,7 +655,7 @@
             },
             {
                 id: 23,
-                year: '2023',
+                set: 'B',
                 type: '写作与翻译',
                 text: '23. Translate the sentence into Chinese: Practice makes perfect.',
                 options: ['A) 熟能生巧', 'B) 实践出真知', 'C) 勤能补拙', 'D) 水滴石穿'],
@@ -627,17 +664,17 @@
             },
             {
                 id: 24,
-                year: '2023',
+                set: 'B',
                 type: '写作与翻译',
                 text: '24. Translate the sentence into English: 我喜欢阅读英语小说。',
                 options: ['A) I like read English novels.', 'B) I like reading English novels.', 'C) I like to reading English novels.', 'D) I like reads English novels.'],
                 correctAnswer: 'B',
                 explanation: 'like doing sth是正确的搭配，表示喜欢做某事。'
             },
-            // 2022年真题
+            // 练习组 C（自编题）
             {
                 id: 25,
-                year: '2022',
+                set: 'C',
                 type: '听力理解',
                 text: '25. What is the woman\'s advice to the man?',
                 options: ['A) To study harder', 'B) To take a break', 'C) To ask for help', 'D) To try a different approach'],
@@ -646,7 +683,7 @@
             },
             {
                 id: 26,
-                year: '2022',
+                set: 'C',
                 type: '听力理解',
                 text: '26. What does the man plan to do?',
                 options: ['A) Travel abroad', 'B) Study abroad', 'C) Work abroad', 'D) Live abroad'],
@@ -655,7 +692,7 @@
             },
             {
                 id: 27,
-                year: '2022',
+                set: 'C',
                 type: '听力理解',
                 text: '27. What is the woman\'s opinion about studying abroad?',
                 options: ['A) It is a good idea', 'B) It is a bad idea', 'C) It is not necessary', 'D) It is too expensive'],
@@ -664,7 +701,7 @@
             },
             {
                 id: 28,
-                year: '2022',
+                set: 'C',
                 type: '阅读理解',
                 text: '28. According to the passage, what is the main benefit of the program?',
                 options: ['A) It improves students\' grades', 'B) It enhances students\' skills', 'C) It increases students\' confidence', 'D) It expands students\' knowledge'],
@@ -673,7 +710,7 @@
             },
             {
                 id: 29,
-                year: '2022',
+                set: 'C',
                 type: '阅读理解',
                 text: '29. What is the author\'s attitude towards the program?',
                 options: ['A) Positive', 'B) Negative', 'C) Neutral', 'D) Critical'],
@@ -682,7 +719,7 @@
             },
             {
                 id: 30,
-                year: '2022',
+                set: 'C',
                 type: '阅读理解',
                 text: '30. What is the main idea of the passage?',
                 options: ['A) The program is successful', 'B) The program is unsuccessful', 'C) The program is controversial', 'D) The program is new'],
@@ -691,7 +728,7 @@
             },
             {
                 id: 31,
-                year: '2022',
+                set: 'C',
                 type: '词汇与语法',
                 text: '31. Choose the correct form of the verb: He _______ to school every day.',
                 options: ['A) goes', 'B) go', 'C) going', 'D) gone'],
@@ -700,7 +737,7 @@
             },
             {
                 id: 32,
-                year: '2022',
+                set: 'C',
                 type: '词汇与语法',
                 text: '32. Choose the correct word to complete the sentence: The _______ of the book is very interesting.',
                 options: ['A) story', 'B) plot', 'C) character', 'D) theme'],
@@ -709,7 +746,7 @@
             },
             {
                 id: 33,
-                year: '2022',
+                set: 'C',
                 type: '词汇与语法',
                 text: '33. Choose the correct preposition: The cat is _______ the table.',
                 options: ['A) on', 'B) in', 'C) under', 'D) above'],
@@ -718,7 +755,7 @@
             },
             {
                 id: 34,
-                year: '2022',
+                set: 'C',
                 type: '写作与翻译',
                 text: '34. Translate the sentence into English: 我喜欢听音乐。',
                 options: ['A) I like listen to music.', 'B) I like listening to music.', 'C) I like to listen to music.', 'D) I like listens to music.'],
@@ -727,7 +764,7 @@
             },
             {
                 id: 35,
-                year: '2022',
+                set: 'C',
                 type: '写作与翻译',
                 text: '35. Translate the sentence into Chinese: Actions speak louder than words.',
                 options: ['A) 行动胜于言语', 'B) 事实胜于雄辩', 'C) 言出必行', 'D) 言行一致'],
@@ -736,7 +773,7 @@
             },
             {
                 id: 36,
-                year: '2022',
+                set: 'C',
                 type: '写作与翻译',
                 text: '36. Translate the sentence into English: 我每天早上跑步。',
                 options: ['A) I runs every morning.', 'B) I run every morning.', 'C) I running every morning.', 'D) I ran every morning.'],
@@ -746,16 +783,17 @@
         ];
 
         let currentQuestionIndex = 0;
-        let selectedYear = '2024';
+        let selectedSet = 'A';
         let selectedSection = 'listening';
         let filteredQuestions = questions;
+        const answeredIds = new Set();
 
-        const yearButtons = document.querySelectorAll('.year-btn');
+        const groupButtons = document.querySelectorAll('.group-btn');
         const sectionButtons = document.querySelectorAll('.section-btn');
 
         function filterQuestions() {
             filteredQuestions = questions.filter(question => {
-                return question.year === selectedYear && question.type === getSectionName(selectedSection);
+                return question.set === selectedSet && question.type === getSectionName(selectedSection);
             });
             currentQuestionIndex = 0;
             loadQuestion(currentQuestionIndex);
@@ -772,11 +810,11 @@
             return sectionNames[section] || '听力理解';
         }
 
-        yearButtons.forEach(button => {
+        groupButtons.forEach(button => {
             button.addEventListener('click', () => {
-                yearButtons.forEach(btn => btn.classList.remove('active'));
+                groupButtons.forEach(btn => btn.classList.remove('active'));
                 button.classList.add('active');
-                selectedYear = button.dataset.year;
+                selectedSet = button.dataset.set;
                 filterQuestions();
             });
         });
@@ -793,7 +831,7 @@
         function loadQuestion(index) {
             if (filteredQuestions.length === 0) {
                 const questionContainer = document.getElementById('questionContainer');
-                questionContainer.innerHTML = '<div style="text-align: center; padding: 50px; color: #666;"><h2>暂无相关题目</h2><p>请选择其他年份或题型</p></div>';
+                questionContainer.innerHTML = '<div style="text-align: center; padding: 50px; color: #666;"><h2>暂无相关题目</h2><p>请选择其他练习组或题型</p></div>';
                 return;
             }
 
@@ -830,14 +868,19 @@
             if (filteredQuestions.length === 0) return;
 
             const selectedOption = document.querySelector('.option.selected');
-            if (!selectedOption) {
-                alert('请选择一个答案！');
-                return;
-            }
-
             const result = document.getElementById('result');
             const explanation = document.getElementById('explanation');
+
+            if (!selectedOption) {
+                result.textContent = '请先选择一个答案';
+                result.className = 'result hint';
+                explanation.innerHTML = '';
+                return;
+            }
             const question = filteredQuestions[currentQuestionIndex];
+
+            answeredIds.add(question.id);
+            updateProgress();
 
             if (selectedOption.dataset.option === question.correctAnswer) {
                 result.textContent = '✅ 回答正确！';
@@ -871,9 +914,11 @@
         function updateProgress() {
             const progressFill = document.getElementById('progressFill');
             const progressText = document.getElementById('progressText');
-            const progress = filteredQuestions.length > 0 ? (1 / filteredQuestions.length) * 100 : 0;
+            const total = filteredQuestions.length;
+            const done = filteredQuestions.filter(q => answeredIds.has(q.id)).length;
+            const progress = total > 0 ? (done / total) * 100 : 0;
             progressFill.style.width = `${progress}%`;
-            progressText.textContent = `已完成 1/${filteredQuestions.length} 道题目`;
+            progressText.textContent = `已完成 ${done}/${total} 道题目`;
         }
 
         filterQuestions();
